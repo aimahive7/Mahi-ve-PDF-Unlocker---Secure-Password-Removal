@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mahi-ve PDF Unlocker - Remove password protection from your PDF files">
+    <title>Mahi-ve PDF Unlocker - Secure Password Removal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Legal Disclaimer Modal -->
+    <div id="disclaimer-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-icon">⚠️</span>
+                <h2>Legal Disclaimer</h2>
+            </div>
+            <div class="modal-body">
+                <p>By using this service, you confirm that:</p>
+                <ul>
+                    <li>You are the <strong>rightful owner</strong> of the PDF file, OR</li>
+                    <li>You have <strong>explicit permission</strong> from the owner to unlock it.</li>
+                </ul>
+                <p class="warning-text">
+                    ⚡ Unauthorized access to password-protected documents may violate applicable laws.
+                </p>
+                <p class="info-text">
+                    🔒 This service does not store your password or retain any uploaded files.
+                    All files are automatically deleted after processing.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button id="decline-btn" class="btn btn-secondary">Decline</button>
+                <button id="accept-btn" class="btn btn-primary">I Accept</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="app hidden">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🔓</span>
+                <h1>Mahi-ve PDF Unlocker</h1>
+            </div>
+            <p class="tagline">Securely remove password protection from your PDFs</p>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-card">
+                <form id="unlock-form" class="form">
+                    <!-- File Upload Area -->
+                    <div class="upload-area" id="drop-zone">
+                        <input type="file" id="pdf-input" accept=".pdf" hidden>
+                        <div class="upload-icon">📄</div>
+                        <p class="upload-text">Drag & drop your PDF here</p>
+                        <p class="upload-subtext">or</p>
+                        <button type="button" id="browse-btn" class="btn btn-outline">Browse Files</button>
+                        <p class="file-info">Max file size: 50MB</p>
+                    </div>
+
+                    <!-- Selected File Display -->
+                    <div id="file-display" class="file-display hidden">
+                        <div class="file-icon">📑</div>
+                        <div class="file-details">
+                            <span id="file-name" class="file-name">document.pdf</span>
+                            <span id="file-size" class="file-size">2.5 MB</span>
+                        </div>
+                        <button type="button" id="remove-file" class="btn-remove">✕</button>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="input-group">
+                        <label for="password-input" class="input-label">PDF Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password-input" class="input-field"
+                                placeholder="Enter the PDF password" required>
+                            <button type="button" id="toggle-password" class="btn-toggle">👁️</button>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="submit-btn" class="btn btn-primary btn-large" disabled>
+                        <span class="btn-text">Unlock PDF</span>
+                        <span class="btn-loader hidden">
+                            <span class="spinner"></span>
+                            Processing...
+                        </span>
+                    </button>
+                </form>
+
+                <!-- Error Message -->
+                <div id="error-message" class="error-message hidden">
+                    <span class="error-icon">❌</span>
+                    <span id="error-text">Error message here</span>
+                </div>
+
+                <!-- Success Message -->
+                <div id="success-message" class="success-message hidden">
+                    <div class="success-icon">✅</div>
+                    <h3>PDF Unlocked Successfully!</h3>
+
+                    <!-- PDF Preview -->
+                    <div class="pdf-preview-container">
+                        <iframe id="pdf-preview" class="pdf-preview-frame"></iframe>
+                    </div>
+
+                    <p>Your file is ready for download</p>
+                    <div class="action-buttons">
+                        <a id="preview-link" class="btn btn-secondary" target="_blank">
+                            👁️ Preview in New Tab
+                        </a>
+                        <a id="download-link" class="btn btn-success btn-large" download>
+                            ⬇️ Download Unlocked PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <section class="features">
+                <div class="feature">
+                    <span class="feature-icon">🔒</span>
+                    <h3>Secure</h3>
+                    <p>Files are processed in memory and deleted immediately</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">⚡</span>
+                    <h3>Fast</h3>
+                    <p>Unlock your PDFs in seconds</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🛡️</span>
+                    <h3>Private</h3>
+                    <p>No passwords or files are stored on our servers</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Mahi-ve PDF Unlocker. Use responsibly and legally.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
